@@ -1,4 +1,4 @@
 node_modules/
 *.vsix
-*.crm-rtl.bak
+*.cc-rtl.bak
 .DS_Store

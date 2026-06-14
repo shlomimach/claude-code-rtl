@@ -8,8 +8,8 @@
 //     <div class="codeBlockWrapper_*"><pre><code>..</code></pre></div>
 // There is no ".rendered-markdown" class on chat messages.
 
-const MARK_START = "/* === CRM-RTL-INJECT START (do not edit; managed by Claude Code RTL Internal) === */";
-const MARK_END = "/* === CRM-RTL-INJECT END === */";
+const MARK_START = "/* === CC-RTL-INJECT START (do not edit; managed by Claude Code RTL) === */";
+const MARK_END = "/* === CC-RTL-INJECT END === */";
 
 const RTL_CSS = `
 ${MARK_START}

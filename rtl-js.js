@@ -3,16 +3,16 @@
 // English one (both are <p>). This script reads each block's text and sets its
 // direction. Everything is wrapped in try/catch so it can never break the UI.
 
-const JS_MARK_START = "/* === CRM-RTL-JS START (do not edit; managed by Claude Code RTL Internal) === */";
-const JS_MARK_END = "/* === CRM-RTL-JS END === */";
+const JS_MARK_START = "/* === CC-RTL-JS START (do not edit; managed by Claude Code RTL) === */";
+const JS_MARK_END = "/* === CC-RTL-JS END === */";
 
 const RTL_JS = `
 ${JS_MARK_START}
 ;(function () {
   try {
-    if (window.__crmRtlAuto) return;
-    window.__crmRtlAuto = true;
-    document.documentElement.setAttribute("data-crm-rtl-auto", "1");
+    if (window.__ccRtlAuto) return;
+    window.__ccRtlAuto = true;
+    document.documentElement.setAttribute("data-cc-rtl-auto", "1");
     var SEL = [
       '[class*="message_"] p',
       '[class*="message_"] li',

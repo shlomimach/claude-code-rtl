@@ -9,7 +9,7 @@ $version = $pkg.version
 $publisher = $pkg.publisher
 $id = $pkg.name
 
-$staging = Join-Path $env:TEMP "crm-rtl-vsix"
+$staging = Join-Path $env:TEMP "cc-rtl-vsix"
 if (Test-Path $staging) { Remove-Item -Recurse -Force $staging }
 $extDir = Join-Path $staging "extension"
 New-Item -ItemType Directory -Force -Path $extDir | Out-Null

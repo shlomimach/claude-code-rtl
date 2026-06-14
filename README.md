@@ -1,4 +1,4 @@
-# Claude Code RTL (Internal)
+# Claude Code RTL
 
 A tiny, fully auditable VS Code extension that makes the **Claude Code chat panel render Hebrew right-to-left**, while keeping code blocks, the terminal, diffs and embedded editors left-to-right.
 
@@ -9,7 +9,7 @@ Built in-house so the organization does not depend on a third-party extension. N
 - **Per-block direction:** the conversation flows RTL (bubbles, bullets and avatars on the right), and a tiny injected script sets each text block's direction by its content — **any Hebrew letter → RTL** (so a Hebrew question full of English code terms like `npm run dev מה עושה?` stays RTL), otherwise → LTR. Alignment uses `text-align: start`, so it always follows the block direction (block and text can never point opposite ways).
 - **Hard LTR guards** keep code (`pre`/`code`), Monaco editors, terminals, diffs and tool-call/command blocks left-to-right.
 - **Self-healing:** it re-applies on every editor startup. When Claude Code updates (which replaces its `webview` folder), the extension re-detects the new folder and re-patches it.
-- **Idempotent & reversible:** the injected CSS/JS live between clear markers; re-applying never duplicates them, and `Claude RTL: Disable` removes them cleanly. A pristine `*.crm-rtl.bak` backup is written before any file is first modified.
+- **Idempotent & reversible:** the injected CSS/JS live between clear markers; re-applying never duplicates them, and `Claude RTL: Disable` removes them cleanly. A pristine `*.cc-rtl.bak` backup is written before any file is first modified.
 
 ## How it works (mechanism)
 
@@ -19,16 +19,16 @@ Claude Code's UI is a webview backed by two files in its install folder:
 
 There is no supported API to style or script another extension's webview from the outside, so the extension appends:
 
-- a managed **CSS block** to `index.css` (layout direction + LTR guards), between `/* === CRM-RTL-INJECT START … === */ … /* === CRM-RTL-INJECT END === */`
-- a managed **JS block** to `index.js` (per-block language detection), between `/* === CRM-RTL-JS START … === */ … /* === CRM-RTL-JS END === */`
+- a managed **CSS block** to `index.css` (layout direction + LTR guards), between `/* === CC-RTL-INJECT START … === */ … /* === CC-RTL-INJECT END === */`
+- a managed **JS block** to `index.js` (per-block language detection), between `/* === CC-RTL-JS START … === */ … /* === CC-RTL-JS END === */`
 
-It finds the folder via the VS Code extension API (so it always tracks the active version), captures a `.bak`, strips any previous managed block, and appends the current one. The injected script is wrapped in `try/catch` and guarded by `window.__crmRtlAuto`, so it can never break or double-run; it also sets `data-crm-rtl-auto="1"` on `<html>` as a "this ran" marker.
+It finds the folder via the VS Code extension API (so it always tracks the active version), captures a `.bak`, strips any previous managed block, and appends the current one. The injected script is wrapped in `try/catch` and guarded by `window.__ccRtlAuto`, so it can never break or double-run; it also sets `data-cc-rtl-auto="1"` on `<html>` as a "this ran" marker.
 
 > CSS alone cannot tell a Hebrew paragraph from an English one (both are `<p>`), which is why a small script is needed to read the text and decide direction per block.
 
 ## Security / IT note
 
-This extension **modifies Claude Code webview assets locally**: `index.css` and `index.js` inside the installed `anthropic.claude-code-*` extension folder (under the user's `~/.vscode/extensions`). It writes a pristine `*.crm-rtl.bak` backup before the first modification of each file, and all edits are bounded by clear markers and fully reversible (`Claude RTL: Disable`).
+This extension **modifies Claude Code webview assets locally**: `index.css` and `index.js` inside the installed `anthropic.claude-code-*` extension folder (under the user's `~/.vscode/extensions`). It writes a pristine `*.cc-rtl.bak` backup before the first modification of each file, and all edits are bounded by clear markers and fully reversible (`Claude RTL: Disable`).
 
 It does **not** make any network requests, does **not** collect telemetry, and has **no runtime dependencies**. The injected script only reads message text to decide its direction and sets a CSS `direction`; it sends nothing anywhere and is wrapped in `try/catch`.
 
@@ -37,7 +37,7 @@ It does **not** make any network requests, does **not** collect telemetry, and h
 - `Claude RTL: Enable / Re-apply`
 - `Claude RTL: Disable`
 - `Claude RTL: Show Status` (reports ACTIVE only if **both** CSS and JS blocks are present)
-- Setting `crmRtl.autoApply` (default `true`) — turn off to keep the extension installed but stop auto-patching on startup; apply manually with the Enable command.
+- Setting `ccRtl.autoApply` (default `true`) — turn off to keep the extension installed but stop auto-patching on startup; apply manually with the Enable command.
 
 A status-bar item (`RTL`) shows it is loaded.
 
@@ -58,7 +58,7 @@ No tooling required — `vsce` is **not** needed. The build script packages the 
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File dev\build-vsix.ps1
-# produces claude-code-rtl-internal-<version>.vsix in the repo root
+# produces claude-code-rtl-<version>.vsix in the repo root
 ```
 
 Share that single `.vsix` file with the team (shared drive / Teams / internal storage).
@@ -68,7 +68,7 @@ Share that single `.vsix` file with the team (shared drive / Teams / internal st
 Either from the command line:
 
 ```powershell
-code --install-extension claude-code-rtl-internal-1.0.0.vsix
+code --install-extension claude-code-rtl-1.0.0.vsix
 ```
 
 …or from the VS Code UI: **Extensions** panel → `...` menu → **Install from VSIX…** → pick the file.

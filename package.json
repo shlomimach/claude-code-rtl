@@ -36,7 +36,7 @@
     "configuration": {
       "title": "Claude Code RTL",
       "properties": {
-        "crmRtl.autoApply": {
+        "ccRtl.autoApply": {
           "type": "boolean",
           "default": true,
           "description": "Automatically apply the RTL patch on editor startup (self-heals after Claude Code updates). Turn off to keep the extension installed but apply manually via the 'Claude RTL: Enable / Re-apply' command."
@@ -45,15 +45,15 @@
     },
     "commands": [
       {
-        "command": "crmRtl.enable",
+        "command": "ccRtl.enable",
         "title": "Claude RTL: Enable / Re-apply"
       },
       {
-        "command": "crmRtl.disable",
+        "command": "ccRtl.disable",
         "title": "Claude RTL: Disable"
       },
       {
-        "command": "crmRtl.status",
+        "command": "ccRtl.status",
         "title": "Claude RTL: Show Status"
       }
     ]

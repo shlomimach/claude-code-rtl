@@ -25,7 +25,7 @@ function patchFile(filePath, transform, pristineTransform) {
   const original = fs.readFileSync(filePath, "utf8");
   const next = transform(original);
   if (next === original) return false;
-  const backup = filePath + ".crm-rtl.bak";
+  const backup = filePath + ".cc-rtl.bak";
   if (!fs.existsSync(backup)) {
     fs.writeFileSync(backup, pristineTransform(original), "utf8");
   }
@@ -101,15 +101,15 @@ function disable() {
 function activate(context) {
   const status = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 50);
   status.text = "$(symbol-text) RTL";
-  status.tooltip = "Claude Code RTL (Internal) — click for status";
-  status.command = "crmRtl.status";
+  status.tooltip = "Claude Code RTL — click for status";
+  status.command = "ccRtl.status";
   status.show();
   context.subscriptions.push(status);
 
   context.subscriptions.push(
-    vscode.commands.registerCommand("crmRtl.enable", () => enable(true)),
-    vscode.commands.registerCommand("crmRtl.disable", () => disable()),
-    vscode.commands.registerCommand("crmRtl.status", () => {
+    vscode.commands.registerCommand("ccRtl.enable", () => enable(true)),
+    vscode.commands.registerCommand("ccRtl.disable", () => disable()),
+    vscode.commands.registerCommand("ccRtl.status", () => {
       const targets = getClaudeTargets();
       if (targets.length === 0) {
         vscode.window.showInformationMessage("Claude Code RTL: Claude Code webview not found.");
@@ -129,8 +129,8 @@ function activate(context) {
   // Self-heal on every startup: re-apply (or re-apply after a Claude Code update
   // replaced the webview folder). Non-interactive so it only prompts when it
   // actually had to make a change. Can be turned off org-wide / per-user via the
-  // crmRtl.autoApply setting without uninstalling the extension.
-  if (vscode.workspace.getConfiguration("crmRtl").get("autoApply", true)) {
+  // ccRtl.autoApply setting without uninstalling the extension.
+  if (vscode.workspace.getConfiguration("ccRtl").get("autoApply", true)) {
     enable(false);
   }
 }

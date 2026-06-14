@@ -24,7 +24,7 @@ for (const dir of dirs) {
   let jsNote = "no index.js";
   if (fs.existsSync(jsPath)) {
     const js = fs.readFileSync(jsPath, "utf8");
-    const wasApplied = js.includes("__crmRtlAuto");
+    const wasApplied = js.includes("__ccRtlAuto");
     fs.writeFileSync(jsPath, applyJsText(js), "utf8");
     jsNote = wasApplied ? "js re-applied" : "js applied";
   }
