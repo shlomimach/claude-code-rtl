@@ -3,3 +3,4 @@ dev/**
 .git/**
 **/*.map
 **/*.cc-rtl.bak
+.gitignore
