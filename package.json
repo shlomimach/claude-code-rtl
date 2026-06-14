@@ -1,0 +1,61 @@
+{
+  "name": "claude-code-rtl",
+  "displayName": "Claude Code RTL (Hebrew Support)",
+  "description": "Right-to-left Hebrew support for the Claude Code chat panel. Self-healing across updates, no dependencies, no telemetry.",
+  "version": "1.0.0",
+  "publisher": "shlomimach",
+  "license": "MIT",
+  "author": "Shlomi Machluf",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "rtl",
+    "hebrew",
+    "bidi",
+    "claude",
+    "claude code",
+    "right-to-left"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shlomimach/claude-code-rtl.git"
+  },
+  "bugs": {
+    "url": "https://github.com/shlomimach/claude-code-rtl/issues"
+  },
+  "homepage": "https://github.com/shlomimach/claude-code-rtl#readme",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Claude Code RTL",
+      "properties": {
+        "crmRtl.autoApply": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically apply the RTL patch on editor startup (self-heals after Claude Code updates). Turn off to keep the extension installed but apply manually via the 'Claude RTL: Enable / Re-apply' command."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "crmRtl.enable",
+        "title": "Claude RTL: Enable / Re-apply"
+      },
+      {
+        "command": "crmRtl.disable",
+        "title": "Claude RTL: Disable"
+      },
+      {
+        "command": "crmRtl.status",
+        "title": "Claude RTL: Show Status"
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+dev/**
+.vscodeignore
+.git/**
+**/*.map
+**/*.crm-rtl.bak
